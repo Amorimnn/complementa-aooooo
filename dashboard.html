@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monitoria CEMCS - Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="topbar-content">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
+
+            <div class="brand">
+                <div class="logo logo-small">C</div>
+                <span>Monitoria CEMCS</span>
+            </div>
+
+            <div class="user-area">
+                <span id="userEmail">Usuário</span>
+
+                <button
+                    id="logoutBtn"
+                    class="btn btn-outline btn-small"
+                >
+                    Sair
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <nav>
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>📊</span>
+                    Dashboard
+                </a>
+
+                <a href="#agendamento" class="nav-link">
+                    <span>📅</span>
+                    Agendar Monitoria
+                </a>
+
+                <a href="#agendamentos" class="nav-link">
+                    <span>📋</span>
+                    Meus Agendamentos
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <section id="dashboard" class="page-section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Dashboard</h1>
+
+                        <p>
+                            Bem-vindo ao sistema de Monitoria CEMCS.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="cards-grid">
+
+                    <article class="stat-card blue">
+
+                        <div class="stat-icon">
+                            📅
+                        </div>
+
+                        <div>
+                            <span>Monitorias agendadas</span>
+                            <strong id="totalAgendamentos">0</strong>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card green">
+
+                        <div class="stat-icon">
+                            ✅
+                        </div>
+
+                        <div>
+                            <span>Monitorias realizadas</span>
+                            <strong id="monitoriasRealizadas">0</strong>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card orange">
+
+                        <div class="stat-icon">
+                            📚
+                        </div>
+
+                        <div>
+                            <span>Disciplinas</span>
+                            <strong id="totalDisciplinas">0</strong>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card purple">
+
+                        <div class="stat-icon">
+                            🔔
+                        </div>
+
+                        <div>
+                            <span>Avisos</span>
+                            <strong id="totalAvisos">2</strong>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Próximas monitorias</h2>
+
+                                <p>
+                                    Seus próximos horários agendados.
+                                </p>
+                            </div>
+
+                            <a href="#agendamentos" class="btn btn-secondary">
+                                Ver todos
+                            </a>
+
+                        </div>
+
+                        <div id="upcomingAppointments">
+                            <!-- Preenchido pelo JavaScript -->
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Avisos</h2>
+
+                                <p>
+                                    Informações importantes.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="notice-list">
+
+                            <div class="notice">
+                                <span class="notice-icon">📢</span>
+
+                                <div>
+                                    <strong>Horários disponíveis</strong>
+
+                                    <p>
+                                        Consulte os horários disponíveis
+                                        para agendar sua monitoria.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="notice">
+                                <span class="notice-icon">💡</span>
+
+                                <div>
+                                    <strong>Organize seus estudos</strong>
+
+                                    <p>
+                                        Agende sua monitoria com antecedência.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <section id="agendamento" class="page-section hidden">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Agendar Monitoria</h1>
+
+                        <p>
+                            Preencha os dados abaixo para realizar um novo agendamento.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <form id="appointmentForm" novalidate>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="studentName">
+                                    Nome do aluno
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="studentName"
+                                    placeholder="Digite seu nome"
+                                    required
+                                >
+
+                                <small
+                                    class="error-message"
+                                    id="studentNameError"
+                                ></small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="discipline">
+                                    Disciplina
+                                </label>
+
+                                <select id="discipline" required>
+
+                                    <option value="">
+                                        Selecione uma disciplina
+                                    </option>
+
+                                    <option value="Matemática">
+                                        Matemática
+                                    </option>
+
+                                    <option value="Português">
+                                        Português
+                                    </option>
+
+                                    <option value="Programação">
+                                        Programação
+                                    </option>
+
+                                    <option value="Banco de Dados">
+                                        Banco de Dados
+                                    </option>
+
+                                    <option value="Engenharia de Software">
+                                        Engenharia de Software
+                                    </option>
+
+                                </select>
+
+                                <small
+                                    class="error-message"
+                                    id="disciplineError"
+                                ></small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="appointmentDate">
+                                    Data
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="appointmentDate"
+                                    required
+                                >
+
+                                <small
+                                    class="error-message"
+                                    id="dateError"
+                                ></small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="appointmentTime">
+                                    Horário
+                                </label>
+
+                                <select id="appointmentTime" required>
+
+                                    <option value="">
+                                        Selecione um horário
+                                    </option>
+
+                                    <option value="08:00">
+                                        08:00
+                                    </option>
+
+                                    <option value="09:00">
+                                        09:00
+                                    </option>
+
+                                    <option value="10:00">
+                                        10:00
+                                    </option>
+
+                                    <option value="11:00">
+                                        11:00
+                                    </option>
+
+                                    <option value="13:00">
+                                        13:00
+                                    </option>
+
+                                    <option value="14:00">
+                                        14:00
+                                    </option>
+
+                                    <option value="15:00">
+                                        15:00
+                                    </option>
+
+                                    <option value="16:00">
+                                        16:00
+                                    </option>
+
+                                </select>
+
+                                <small
+                                    class="error-message"
+                                    id="timeError"
+                                ></small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="observation">
+                                Observação
+                            </label>
+
+                            <textarea
+                                id="observation"
+                                rows="4"
+                                placeholder="Descreva brevemente o assunto que deseja estudar..."
+                            ></textarea>
+
+                        </div>
+
+                        <div
+                            id="appointmentFeedback"
+                            class="feedback"
+                            role="alert"
+                        ></div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Confirmar agendamento
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <section id="agendamentos" class="page-section hidden">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Meus Agendamentos</h1>
+
+                        <p>
+                            Consulte e gerencie suas monitorias.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div id="appointmentsList">
+                        <!-- Preenchido pelo JavaScript -->
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div
+        class="modal-overlay hidden"
+        id="cancelModal"
+        role="dialog"
+        aria-modal="true"
+    >
+
+        <div class="modal">
+
+            <button
+                class="modal-close"
+                id="closeModal"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">
+                ⚠️
+            </div>
+
+            <h2>Cancelar agendamento?</h2>
+
+            <p>
+                Tem certeza que deseja remover este agendamento?
+                Essa ação não poderá ser desfeita.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    class="btn btn-secondary"
+                    id="cancelModalBtn"
+                >
+                    Voltar
+                </button>
+
+                <button
+                    class="btn btn-danger"
+                    id="confirmCancelBtn"
+                >
+                    Sim, cancelar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
